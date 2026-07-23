@@ -1,0 +1,4 @@
+# Keep GitHub language stats focused on the app code.
+restaurant-api/public/*.html linguist-generated
+restaurant-api/db/*_schema.rb linguist-generated
+restaurant-api/db/schema.rb linguist-generated
