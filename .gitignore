@@ -1,0 +1,44 @@
+# macOS
+.DS_Store
+
+# Previous nested repository metadata backups
+**/.git-backup/
+
+# Frontend
+restaurant-ui/node_modules/
+restaurant-ui/dist/
+restaurant-ui/dist-ssr/
+restaurant-ui/*.local
+restaurant-ui/logs/
+restaurant-ui/*.log
+restaurant-ui/npm-debug.log*
+restaurant-ui/yarn-debug.log*
+restaurant-ui/yarn-error.log*
+restaurant-ui/pnpm-debug.log*
+restaurant-ui/lerna-debug.log*
+restaurant-ui/.vscode/*
+!restaurant-ui/.vscode/extensions.json
+restaurant-ui/.idea/
+restaurant-ui/*.suo
+restaurant-ui/*.ntvs*
+restaurant-ui/*.njsproj
+restaurant-ui/*.sln
+restaurant-ui/*.sw?
+
+# Backend
+restaurant-api/.bundle/
+restaurant-api/.env*
+restaurant-api/log/*
+!restaurant-api/log/.keep
+restaurant-api/tmp/*
+!restaurant-api/tmp/.keep
+restaurant-api/tmp/pids/*
+!restaurant-api/tmp/pids/
+!restaurant-api/tmp/pids/.keep
+restaurant-api/storage/*
+!restaurant-api/storage/.keep
+restaurant-api/tmp/storage/*
+!restaurant-api/tmp/storage/
+!restaurant-api/tmp/storage/.keep
+restaurant-api/public/assets/
+restaurant-api/config/*.key
