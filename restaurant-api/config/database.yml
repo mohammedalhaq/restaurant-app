@@ -18,6 +18,10 @@ default: &default
   # For details on connection pooling, see Rails configuration guide
   # https://guides.rubyonrails.org/configuring.html#database-pooling
   max_connections: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
+  host: <%= ENV.fetch("DATABASE_HOST", nil) %>
+  port: <%= ENV.fetch("DATABASE_PORT", 5432) %>
+  username: <%= ENV.fetch("DATABASE_USERNAME", nil) %>
+  password: <%= ENV.fetch("DATABASE_PASSWORD", nil) %>
 
 
 development:
@@ -88,8 +92,8 @@ production:
   primary: &primary_production
     <<: *default
     database: restaurant_api_production
-    username: restaurant_api
-    password: <%= ENV["RESTAURANT_API_DATABASE_PASSWORD"] %>
+    username: <%= ENV.fetch("DATABASE_USERNAME", "restaurant_api") %>
+    password: <%= ENV.fetch("DATABASE_PASSWORD", ENV["RESTAURANT_API_DATABASE_PASSWORD"]) %>
   cache:
     <<: *primary_production
     database: restaurant_api_production_cache
