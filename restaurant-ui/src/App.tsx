@@ -1,8 +1,8 @@
+import CatalogPage from './pages/CatalogPage'
+
 function App() {
   return (
-    <main className="app-shell">
-      Fred's Fresh Food
-    </main>
+    <CatalogPage />
   )
 }
 
