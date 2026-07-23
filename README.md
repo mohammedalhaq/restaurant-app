@@ -1,7 +1,8 @@
 Restaurant app with a Rails API, Vite React UI, and PostgreSQL.
 
 ## Run With Docker
-
+ _Requires Docker_
+ 
 This is the recommended way to run the project. You only need Docker installed.
 
 ```sh
