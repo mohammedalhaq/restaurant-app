@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import Button from '../components/Button'
 import Modal from '../components/Modal'
 import { formatMenuPrice } from '../utils/currency'
@@ -5,13 +6,30 @@ import { type Item } from './items'
 
 type ItemDetailModalProps = {
   item: Item
+  onAddToCart: (item: Item, quantity?: number) => void
   onClose: () => void
 }
 
+const minimumQuantity = 1
+const maximumQuantity = 20
+
 function ItemDetailModal({
   item,
+  onAddToCart,
   onClose,
 }: ItemDetailModalProps) {
+  const [quantity, setQuantity] = useState(minimumQuantity)
+  const totalPrice = item.price * quantity
+
+  function updateQuantity(quantityChange: number) {
+    setQuantity((currentQuantity) =>
+      Math.min(
+        maximumQuantity,
+        Math.max(minimumQuantity, currentQuantity + quantityChange),
+      ),
+    )
+  }
+
   return (
     <Modal labelledBy="item-modal-title" onClose={onClose}>
       <div className="relative flex flex-col flex-1 min-h-0">
@@ -62,19 +80,54 @@ function ItemDetailModal({
             {item.desc}
           </p>
 
-          <div className="flex flex-wrap items-center justify-between gap-3 pt-5 border-t border-slate-200">
-            <span className="text-xl font-bold tabular-nums text-slate-950">
-              {formatMenuPrice(item.price)}
-            </span>
+          <div className="grid gap-4 pt-5 border-t border-slate-200 sm:grid-cols-[auto_1fr] sm:items-center">
+            <div className="grid gap-1">
+              <span className="text-xl font-bold tabular-nums text-slate-950">
+                {formatMenuPrice(totalPrice)}
+              </span>
+              {quantity > 1 && (
+                <span className="text-sm text-slate-600">
+                  {formatMenuPrice(item.price)} each
+                </span>
+              )}
+            </div>
 
-            <Button
-              className="flex-1 sm:flex-none"
-              onClick={() => {
-                onClose()
-              }}
-            >
-              Add to cart
-            </Button>
+            <div className="flex flex-wrap items-center justify-end gap-3">
+              <div
+                className="grid grid-cols-[2.75rem_3.5rem_2.75rem] overflow-hidden border rounded-lg border-slate-300"
+                aria-label="Item quantity"
+              >
+                <Button
+                  className="w-11 h-11 p-0 border-0 rounded-none min-h-11"
+                  aria-label="Decrease quantity"
+                  disabled={quantity === minimumQuantity}
+                  onClick={() => updateQuantity(-1)}
+                >
+                  -
+                </Button>
+                <span className="grid text-lg font-bold tabular-nums border-x border-slate-300 place-items-center text-slate-950">
+                  {quantity}
+                </span>
+                <Button
+                  className="w-11 h-11 p-0 border-0 rounded-none min-h-11"
+                  aria-label="Increase quantity"
+                  disabled={quantity === maximumQuantity}
+                  onClick={() => updateQuantity(1)}
+                >
+                  +
+                </Button>
+              </div>
+
+              <Button
+                className="flex-1 sm:flex-none"
+                onClick={() => {
+                  onAddToCart(item, quantity)
+                  onClose()
+                }}
+              >
+                Add {quantity} to cart
+              </Button>
+            </div>
           </div>
         </div>
       </div>

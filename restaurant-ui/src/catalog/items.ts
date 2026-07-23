@@ -5,3 +5,7 @@ export type Item = {
   price: number
   url: string
 }
+
+export function getItemPrice(item: { price: number }) {
+  return item.price / 100
+}

@@ -5,11 +5,13 @@ import { formatMenuPrice } from '../utils/currency'
 
 type CatalogItemCardProps = {
   item: Item
+  onAddToCart: (item: Item, quantity?: number) => void
   onOpenItem: (item: Item) => void
 }
 
 function CatalogItemCard({
   item,
+  onAddToCart,
   onOpenItem,
 }: CatalogItemCardProps) {
   function openItem(event?: MouseEvent<HTMLElement>) {
@@ -63,6 +65,7 @@ function CatalogItemCard({
             className="flex-1 px-3 py-2 min-h-10 sm:flex-none"
             onClick={(event) => {
               event.stopPropagation()
+              onAddToCart(item)
             }}
           >
             Add to cart

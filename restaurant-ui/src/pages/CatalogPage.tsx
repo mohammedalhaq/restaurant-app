@@ -2,14 +2,30 @@ import { useEffect, useState } from 'react'
 import { fetchCatalogItems } from '../api/catalogApi'
 import CatalogItemCard from '../catalog/CatalogItemCard'
 import ItemDetailModal from '../catalog/ItemDetailModal'
+import PageHeader from '../components/PageHeader'
 import { type Item } from '../catalog/items'
 import type { LoadState } from '../utils/loadState'
- 
-function CatalogPage() {
+
+type CatalogPageProps = {
+  cartCount: number
+  modalItemId: string
+  onAddToCart: (item: Item, quantity?: number) => void
+  onCloseItem: () => void
+  onNavigate: (path: string) => void
+  onOpenItem: (item: Item) => void
+}
+
+function CatalogPage({
+  cartCount,
+  modalItemId,
+  onAddToCart,
+  onCloseItem,
+  onNavigate,
+  onOpenItem,
+}: CatalogPageProps) {
   const [items, setItems] = useState<Item[]>([])
   const [loadState, setLoadState] = useState<LoadState>('idle')
-  const [selectedItemId, setSelectedItemId] = useState<string | null>(null)
-  const modalItem = items.find((item) => item.id === selectedItemId)
+  const modalItem = items.find((item) => item.id === modalItemId)
 
   useEffect(() => {
     async function loadItems() {
@@ -18,11 +34,7 @@ function CatalogPage() {
       try {
         setItems(await fetchCatalogItems())
         setLoadState('loaded')
-      } catch (error) {
-        if (error instanceof DOMException && error.name === 'AbortError') {
-          return
-        }
-
+      } catch {
         setLoadState('failed')
       }
     }
@@ -33,6 +45,12 @@ function CatalogPage() {
   return (
     <>
       <main className="w-full max-w-5xl px-4 py-8 mx-auto sm:px-6 sm:py-12">
+        <PageHeader
+          cartCount={cartCount}
+          showCartButton
+          onNavigate={onNavigate}
+        />
+
         <section className="grid gap-4" aria-label="Catalog items">
           {loadState === 'loading' && (
             <p className="px-5 py-6 m-0 bg-white border rounded-lg border-slate-300">
@@ -58,7 +76,8 @@ function CatalogPage() {
                 <CatalogItemCard
                   item={item}
                   key={item.id}
-                  onOpenItem={(item) => setSelectedItemId(item.id)}
+                  onAddToCart={onAddToCart}
+                  onOpenItem={onOpenItem}
                 />
               ))}
             </div>
@@ -69,7 +88,8 @@ function CatalogPage() {
       {modalItem && (
         <ItemDetailModal
           item={modalItem}
-          onClose={() => setSelectedItemId(null)}
+          onAddToCart={onAddToCart}
+          onClose={onCloseItem}
         />
       )}
     </>
