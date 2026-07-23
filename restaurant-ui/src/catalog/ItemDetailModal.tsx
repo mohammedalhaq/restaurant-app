@@ -2,6 +2,7 @@ import { useState } from 'react'
 import Button from '../components/Button'
 import Modal from '../components/Modal'
 import { formatMenuPrice } from '../utils/currency'
+import DictionaryDescription from './DictionaryDescription'
 import { type Item } from './items'
 
 type ItemDetailModalProps = {
@@ -76,9 +77,10 @@ function ItemDetailModal({
             </div>
           </div>
 
-          <p className="m-0 text-base leading-7 text-slate-700">
-            {item.desc}
-          </p>
+          <DictionaryDescription
+            className="m-0 text-base leading-7 text-slate-700"
+            description={item.desc}
+          />
 
           <div className="grid gap-4 pt-5 border-t border-slate-200 sm:grid-cols-[auto_1fr] sm:items-center">
             <div className="grid gap-1">

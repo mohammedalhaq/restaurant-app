@@ -2,6 +2,7 @@ import type { KeyboardEvent, MouseEvent } from 'react'
 import { type Item } from './items'
 import Button from '../components/Button'
 import { formatMenuPrice } from '../utils/currency'
+import DictionaryDescription from './DictionaryDescription'
 
 type CatalogItemCardProps = {
   item: Item
@@ -30,7 +31,7 @@ function CatalogItemCard({
 
   return (
     <article
-      className="grid overflow-hidden transition bg-white border rounded-lg cursor-pointer focus-ring border-slate-300 hover:border-teal-700 hover:shadow-sm"
+      className="grid transition bg-white border rounded-lg cursor-pointer focus-ring border-slate-300 hover:border-teal-700 hover:shadow-sm"
       role="link"
       tabIndex={0}
       aria-label={`View ${item.name}`}
@@ -53,9 +54,10 @@ function CatalogItemCard({
           {item.name}
         </h2>
 
-        <p className="m-0 text-sm leading-6 line-clamp-3 text-slate-600">
-          {item.desc}
-        </p>
+        <DictionaryDescription
+          className="m-0 text-sm leading-6 text-slate-600"
+          description={item.desc}
+        />
 
         <div className="flex flex-wrap items-center justify-between gap-3">
           <span className="text-lg font-bold tabular-nums text-slate-950">
